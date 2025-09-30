@@ -3,15 +3,11 @@
 public class Main {
     public static void main(String[] args) {
         System.out.println("Задача 1");
-        char clientOS = '0';
-        switch (clientOS) {
-            case '0':
-                System.out.println("Установите версию приложения для iOS по ссылке.");
-                break;
-            case '1':
-                System.out.println("Установите версию приложения для Android по ссылке.");
-                break;
-
+        int clientOS = 1;
+        if (clientOS == 0) {
+            System.out.println("Установите версию приложения для iOS по ссылке.");
+        } else {
+            System.out.println("Установите версию приложения для Android по ссылке.");
         }
         System.out.println("Задача 2");
         int clientDeviceYear = 2014;
@@ -29,23 +25,22 @@ public class Main {
         }
         System.out.println(message);
         System.out.println("Задача 3");
-        int year = 1200;
-        if (year > 1584) {
-            if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
-                System.out.println(year + " год является високосным.");
-            } else {
-                System.out.println(year + " год не является високосным.");
-            }
+        int year = 2020;
+        if (year < 1584) {
+            System.out.println(year + " год не является високосным.");
+        } else if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
+            System.out.println(year + " год является високосным.");
         } else {
-            System.out.println("Год должен быть больше 1584.");
+            System.out.println(year + " год не является високосным.");
         }
+
         System.out.println("Задача 4");
-        int deliveryDistance = 70;
+        int deliveryDistance = 120;
         if (deliveryDistance < 20) {
             System.out.println("Потребуется 1 день для доставки.");
-        } else if (deliveryDistance >= 20 && deliveryDistance < 60) {
+        } else if (deliveryDistance < 60) {
             System.out.println("Потребуется 2 дня для доставки.");
-        } else if (deliveryDistance >= 60 && deliveryDistance < 100) {
+        } else if (deliveryDistance < 100) {
             System.out.println("Потребуется 3 дня для доставки.");
         } else {
             System.out.println("Доставки нет.");
